@@ -14,6 +14,8 @@ const colours = [
   ['selected', 'A chosen or hovered item'],
   ['current', 'The step someone is on'],
   ['attention', 'A step that needs another look'],
+  ['warning', 'Behind a warning card'],
+  ['warning-icon', 'The icon on a warning card'],
   ['danger', 'Errors'],
   ['disabled', 'Actions that aren’t available'],
   ['border', 'Edges of cards and controls'],
@@ -78,7 +80,7 @@ export function ColourPage({ theme }: { theme: Theme }) {
 
       <Section title="Edge contrast">
         <p className="max-w-prose">
-          Edges, the focus outline and the main button need at least 3:1.
+          Edges, icons, the focus outline and the main button need at least 3:1.
         </p>
         <ul className="grid grid-cols-1 gap-3 @lg:grid-cols-2 @3xl:grid-cols-3">
           {interfacePairs.map(([edge, background]) => (

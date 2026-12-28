@@ -17,6 +17,8 @@
   --current-foreground: #000000;
   --attention: #f2b134;
   --attention-foreground: #000000;
+  --warning: #fdf0dc;
+  --warning-icon: #855700;
   --danger: #c4381d;
 
   --disabled: #e9e7d6;

@@ -93,6 +93,15 @@ Components measure the space they're in, not the screen, so they also work in a 
 
 - One yes or no choice. The whole row can be pressed.
 
+### Page overlay
+
+- Opens over the page as a native `dialog`. Close it with its button, Escape or a press outside.
+- Focus moves to the title, stays inside, and goes back to where it was.
+
+### Warning card
+
+- A card for something people must not miss, such as an allergy. An icon and hidden text say it's a warning, as well as the colour.
+
 ### Wallet buttons
 
 - Apple Pay and Google Pay buttons for demos. They can be pressed, but no payment starts.

@@ -121,6 +121,13 @@ export const CheckboxArt = () => (
   </Art>
 )
 
+export const OverlayArt = () => (
+  <Art>
+    <path d="M40 66H30a6 6 0 0 1-6-6V22a6 6 0 0 1 6-6h10M120 66h10a6 6 0 0 0 6-6V22a6 6 0 0 0-6-6h-10" />
+    <rect x="50" y="10" width="60" height="70" rx="10" {...solid} />
+  </Art>
+)
+
 export const SummaryArt = () => (
   <Art>
     <rect x="34" y="12" width="92" height="66" rx="12" />

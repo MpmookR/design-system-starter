@@ -12,6 +12,7 @@ import {
   ColourArt,
   CornersArt,
   GiftOrderArt,
+  OverlayArt,
   PaymentArt,
   StepsArt,
   SummaryArt,
@@ -30,6 +31,7 @@ import { CheckboxPage } from './pages/CheckboxPage'
 import { ColourPage } from './pages/ColourPage'
 import { CornersPage } from './pages/CornersPage'
 import { GiftOrderPage } from './pages/GiftOrderPage'
+import { OverlayPage } from './pages/OverlayPage'
 import { PaymentPage } from './pages/PaymentPage'
 import { StepsPage } from './pages/StepsPage'
 import { SummaryPage } from './pages/SummaryPage'
@@ -167,8 +169,16 @@ export const groups: Group[] = [
       {
         id: 'card',
         name: 'Card',
-        summary: 'A bordered surface that groups things that belong together.',
-        keywords: ['Panel', 'Surface', 'Container', 'Box'],
+        summary:
+          'Groups things that belong together, or warns about something important.',
+        keywords: [
+          'Warning card',
+          'Allergy',
+          'Alert',
+          'Panel',
+          'Surface',
+          'Box',
+        ],
         Art: CardArt,
         Content: CardPage,
       },
@@ -195,6 +205,14 @@ export const groups: Group[] = [
         keywords: ['Tick', 'Toggle', 'Same as delivery'],
         Art: CheckboxArt,
         Content: CheckboxPage,
+      },
+      {
+        id: 'overlay',
+        name: 'Page overlay',
+        summary: 'Shows more detail over the page, so people keep their place.',
+        keywords: ['Dialog', 'Modal', 'Popup', 'Details', 'Close'],
+        Art: OverlayArt,
+        Content: OverlayPage,
       },
       {
         id: 'steps',
