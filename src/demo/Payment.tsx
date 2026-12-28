@@ -80,7 +80,7 @@ export function Payment() {
   return (
     <div className="mx-auto grid max-w-2xl grid-cols-1 gap-6">
       <h3 className="font-heading text-3xl leading-tight font-semibold text-balance">
-        Pay {TOTAL}
+        Your payment details
       </h3>
       <Summary
         title="Your order"
