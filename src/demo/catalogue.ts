@@ -1,0 +1,206 @@
+import type { ComponentType } from 'react'
+
+import {
+  AccessibilityArt,
+  ActionRowArt,
+  BrandArt,
+  ButtonArt,
+  CardArt,
+  ColourArt,
+  CornersArt,
+  GiftOrderArt,
+  StepsArt,
+  TextFieldArt,
+  TypeArt,
+} from './illustrations'
+import { AccessibilityPage } from './pages/AccessibilityPage'
+import { ActionRowPage } from './pages/ActionRowPage'
+import { BrandPage } from './pages/BrandPage'
+import { ButtonPage } from './pages/ButtonPage'
+import { CardPage } from './pages/CardPage'
+import { ColourPage } from './pages/ColourPage'
+import { CornersPage } from './pages/CornersPage'
+import { GiftOrderPage } from './pages/GiftOrderPage'
+import { StepsPage } from './pages/StepsPage'
+import { TextFieldPage } from './pages/TextFieldPage'
+import { TypePage } from './pages/TypePage'
+import type { Theme } from './theme-values'
+
+export interface Page {
+  /** Its address, after #. */
+  id: string
+  name: string
+  summary: string
+  /** States, parts and other names someone might look for. */
+  keywords: string[]
+  Art: ComponentType
+  Content: ComponentType<{ theme: Theme }>
+}
+
+export interface Group {
+  id: string
+  name: string
+  summary: string
+  /** The tile colours. Both come from a pair the theme tests check. */
+  tile: string
+  pages: Page[]
+}
+
+/** Everything in the sidebar and on the overview. Add new parts here. */
+export const groups: Group[] = [
+  {
+    id: 'getting-started',
+    name: 'Getting started',
+    summary: 'Put your own brand on the parts, and keep them easy to use.',
+    tile: 'bg-primary text-primary-foreground',
+    pages: [
+      {
+        id: 'new-brand',
+        name: 'Start a new brand',
+        summary:
+          'Colours, fonts and corners live in one theme file, so the same parts can carry a different brand.',
+        keywords: ['Theme', 'Copy to another project', 'Install'],
+        Art: BrandArt,
+        Content: BrandPage,
+      },
+      {
+        id: 'accessibility',
+        name: 'Accessibility',
+        summary: 'The target is WCAG 2.2 AA, in every theme.',
+        keywords: [
+          'Contrast',
+          'Focus ring',
+          'Keyboard',
+          'Reduced motion',
+          'Screen reader',
+          'Text size',
+        ],
+        Art: AccessibilityArt,
+        Content: AccessibilityPage,
+      },
+    ],
+  },
+  {
+    id: 'foundations',
+    name: 'Foundations',
+    summary: 'The colours, type and corners that every part shares.',
+    tile: 'bg-attention text-attention-foreground',
+    pages: [
+      {
+        id: 'colour',
+        name: 'Colour',
+        summary:
+          'Colours are named after their job, so a new brand changes the values and nothing else.',
+        keywords: ['Color', 'Palette', 'Tokens', 'Contrast', 'Hex'],
+        Art: ColourArt,
+        Content: ColourPage,
+      },
+      {
+        id: 'type',
+        name: 'Type',
+        summary: 'One font for headings and one for everything else.',
+        keywords: ['Typography', 'Font', 'Heading', 'Text size'],
+        Art: TypeArt,
+        Content: TypePage,
+      },
+      {
+        id: 'corners',
+        name: 'Corners',
+        summary:
+          'Cards have a smooth corner. Fields and buttons are pills or smooth.',
+        keywords: ['Radius', 'Rounded', 'Pill', 'Smooth', 'Squircle'],
+        Art: CornersArt,
+        Content: CornersPage,
+      },
+    ],
+  },
+  {
+    id: 'components',
+    name: 'Components',
+    summary: 'The parts to build a screen from, with every state they have.',
+    tile: 'bg-current-step text-current-step-foreground',
+    pages: [
+      {
+        id: 'action-row',
+        name: 'Action row',
+        summary:
+          'Keeps the main button in one place, with the way back beside or below it.',
+        keywords: ['Next', 'Back', 'Cancel', 'Footer'],
+        Art: ActionRowArt,
+        Content: ActionRowPage,
+      },
+      {
+        id: 'button',
+        name: 'Button',
+        summary: 'Starts an action, and explains itself when it can’t.',
+        keywords: [
+          'Primary',
+          'Secondary',
+          'Ghost',
+          'Not ready',
+          'Loading',
+          'Disabled',
+        ],
+        Art: ButtonArt,
+        Content: ButtonPage,
+      },
+      {
+        id: 'card',
+        name: 'Card',
+        summary: 'A bordered surface that groups things that belong together.',
+        keywords: ['Panel', 'Surface', 'Container', 'Box'],
+        Art: CardArt,
+        Content: CardPage,
+      },
+      {
+        id: 'steps',
+        name: 'Steps',
+        summary:
+          'Shows how far someone has got, and lets them go back to a step.',
+        keywords: [
+          'Step bar',
+          'Step list',
+          'Step layout',
+          'Progress',
+          'Wizard',
+          'Needs attention',
+        ],
+        Art: StepsArt,
+        Content: StepsPage,
+      },
+      {
+        id: 'text-field',
+        name: 'Text field',
+        summary: 'Asks for one short answer, with a hint and a clear error.',
+        keywords: [
+          'Input',
+          'Form',
+          'Label',
+          'Hint',
+          'Error',
+          'Prefix',
+          'Suffix',
+          'Disabled',
+        ],
+        Art: TextFieldArt,
+        Content: TextFieldPage,
+      },
+    ],
+  },
+  {
+    id: 'patterns',
+    name: 'Patterns',
+    summary: 'The parts working together on a real task.',
+    tile: 'bg-selected text-foreground',
+    pages: [
+      {
+        id: 'gift-order',
+        name: 'Gift card order',
+        summary: 'A short order in three steps that uses every component.',
+        keywords: ['Form', 'Checkout', 'Phone', 'iPad', 'Desktop', 'Example'],
+        Art: GiftOrderArt,
+        Content: GiftOrderPage,
+      },
+    ],
+  },
+]
