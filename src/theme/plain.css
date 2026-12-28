@@ -1,0 +1,31 @@
+/* A quiet second theme. Copy this file to start a new brand. */
+[data-theme='plain'] {
+  --background: #ffffff;
+  --surface: #ffffff;
+  --foreground: #1b1d21;
+  --muted-foreground: #565b64;
+
+  --primary: #1f4fc4;
+  --primary-hover: #173c96;
+  --primary-foreground: #ffffff;
+  --selected: #eaf0fd;
+
+  --current: #1b1d21;
+  --current-foreground: #ffffff;
+  --attention: #f2b134;
+  --attention-foreground: #1b1d21;
+  --danger: #b3261e;
+
+  --disabled: #e6e8ec;
+  --disabled-foreground: #565b64;
+
+  --border: #767b85;
+  --ring: #1f4fc4;
+
+  --body-font: system-ui, sans-serif;
+  --heading-font: system-ui, sans-serif;
+
+  --button-edge: 0 0 0 transparent;
+
+  --corner-card: 1.25rem;
+}

@@ -1,0 +1,80 @@
+# Design system starter
+
+A small set of React components to start a project from: a text field, a button, steps and smooth corners. Brand colours, fonts and corners live in one theme file, so the same parts can carry a different brand.
+
+![The demo page in the Signature theme](doc/signature.png)
+
+![The same page in the Plain theme, with smooth fields and buttons](doc/plain.png)
+
+## Run it
+
+```sh
+npm install
+npm run dev
+```
+
+| Task | Command |
+| --- | --- |
+| Tests, including contrast for every theme | `npm test` |
+| Types | `npm run typecheck` |
+| Lint | `npm run lint` |
+| Build | `npm run build` |
+
+Built with React, TypeScript, Tailwind CSS 4 and Vitest.
+
+## Start a new brand
+
+1. Copy `src/theme/plain.css`, rename it, and change the name in `[data-theme='…']`.
+2. Change the values. Keep colours as six-digit hex, so the tests can read them.
+3. Import the file in `src/index.css`.
+4. In `index.html`, set `data-theme` to the new name, and `data-corners` to `pill` or `smooth`.
+5. Run `npm test`. It fails if any text is under 4.5:1, or any edge or focus ring is under 3:1.
+
+To reuse the components in another project, copy `src/components`, `src/lib/cn.ts`, `src/theme` and `src/index.css`. They need `tailwindcss`, `class-variance-authority`, `clsx`, `tailwind-merge` and `lucide-react`, and the `@` import path from `vite.config.ts`.
+
+## How each part behaves
+
+### At different sizes
+
+Components measure the space they're in, not the screen, so they also work in a side panel or a split view. The breakpoints are in `rem`, so enlarged text moves people to the roomier layout.
+
+| Component | Narrow | Wide |
+| --- | --- | --- |
+| `StepLayout` | A progress bar above the content, which opens the full list | From 56rem, the full list beside the content |
+| `ActionRow` | Main button full width, with the way back under it | From 28rem, main button in the right half, way back on the left |
+| `TextField` | Full width | Full width. Its text stays 16px, because iPhones zoom in on anything smaller |
+| `Button` | At least 44px tall. The label wraps when text is enlarged | The same |
+
+### Text field
+
+- The label, hint, input and error are linked for screen readers.
+- `useField` shows an error when someone leaves the field, not while they type for the first time. After that, it updates as they correct it.
+- Labels and hints start 16px in, level with the text inside the field.
+
+### Button
+
+- **Not ready:** looks inactive but can still be pressed, so the form can explain what's missing. Screen readers call it unavailable, so the form must move focus to the first problem.
+- **Loading:** ignores more presses, keeps focus and reads out its new label.
+- **Disabled:** can't be pressed or focused. Use it only when the reason is already clear on screen.
+
+### Steps
+
+- A step is to do, done or needs attention. Each has its own shape as well as colour.
+- Choosing a step from the bar closes the list and returns focus to the bar.
+
+### Corners
+
+- Cards have Figma's 60% corner smoothing, through CSS `corner-shape`. Browsers without it show a normal rounded corner of the same size.
+- Fields and buttons are pills or smooth, set once with `data-corners`.
+
+## Accessibility
+
+The target is WCAG 2.2 AA. Focus uses an outline, so it also shows in Windows high contrast mode. Motion stops when someone asks for reduced motion.
+
+## Structure
+
+| Folder | What's in it |
+| --- | --- |
+| `src/theme` | One file per brand, and the contrast tests |
+| `src/components` | The reusable parts. They know nothing about the demo |
+| `src/demo` | The demo page and its gift card order |

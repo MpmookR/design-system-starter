@@ -1,0 +1,41 @@
+import { render, screen } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import { expect, test } from 'vitest'
+import { axe } from 'vitest-axe'
+
+import { TextField } from './TextField'
+import { useField } from './use-field'
+
+const message = 'Enter an amount, such as 25'
+
+function Amount() {
+  const { fieldProps } = useField((value) =>
+    /^\d+$/.test(value) ? undefined : message,
+  )
+  return (
+    <TextField label="Amount" hint="Whole pounds" prefix="£" {...fieldProps} />
+  )
+}
+
+test('describes the input with its prefix, hint and error', async () => {
+  const { container } = render(
+    <TextField label="Amount" hint="Whole pounds" prefix="£" error={message} />,
+  )
+  const input = screen.getByRole('textbox', { name: 'Amount' })
+  expect(input).toBeInvalid()
+  expect(input).toHaveAccessibleDescription(`£ Whole pounds ${message}`)
+  expect(await axe(container)).toHaveNoViolations()
+})
+
+test('waits until someone leaves the field, then updates as they correct it', async () => {
+  const user = userEvent.setup()
+  render(<Amount />)
+  const input = screen.getByRole('textbox', { name: 'Amount' })
+  await user.type(input, 'x')
+  expect(screen.queryByText(message)).not.toBeInTheDocument()
+  await user.tab()
+  expect(screen.getByText(message)).toBeVisible()
+  await user.clear(input)
+  await user.type(input, '25')
+  expect(screen.queryByText(message)).not.toBeInTheDocument()
+})

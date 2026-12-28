@@ -1,0 +1,34 @@
+@import '@fontsource-variable/fraunces';
+@import '@fontsource-variable/hanken-grotesk';
+
+/* Cream paper, black outlines, green for the next step. */
+[data-theme='signature'] {
+  --background: #fffeee;
+  --surface: #ffffff;
+  --foreground: #000000;
+  --muted-foreground: #5c5a4f;
+
+  --primary: #187c26;
+  --primary-hover: #0e4f17;
+  --primary-foreground: #ffffff;
+  --selected: #eef6e1;
+
+  --current: #d5df7e;
+  --current-foreground: #000000;
+  --attention: #f2b134;
+  --attention-foreground: #000000;
+  --danger: #c4381d;
+
+  --disabled: #e9e7d6;
+  --disabled-foreground: #5c5a4f;
+
+  --border: #000000;
+  --ring: #000000;
+
+  --body-font: 'Hanken Grotesk Variable', system-ui, sans-serif;
+  --heading-font: 'Fraunces Variable', Georgia, serif;
+
+  --button-edge: 0 2px 0 var(--primary-hover);
+
+  --corner-card: 1.5rem;
+}

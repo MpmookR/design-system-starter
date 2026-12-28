@@ -1,0 +1,107 @@
+@import 'tailwindcss';
+
+/* One file per brand. Everything below only uses the names those files set. */
+@import './theme/signature.css';
+@import './theme/plain.css';
+
+@theme inline {
+  /* Remove Tailwind's palette, so only the theme's colours exist. */
+  --color-*: initial;
+
+  --color-transparent: transparent;
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-foreground: var(--foreground);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-selected: var(--selected);
+  --color-current-step: var(--current);
+  --color-current-step-foreground: var(--current-foreground);
+  --color-attention: var(--attention);
+  --color-attention-foreground: var(--attention-foreground);
+  --color-danger: var(--danger);
+  --color-disabled: var(--disabled);
+  --color-disabled-foreground: var(--disabled-foreground);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+
+  --font-sans: var(--body-font);
+  --font-heading: var(--heading-font);
+
+  --shadow-edge: var(--button-edge);
+}
+
+/*
+ * Corners, set with data-corners on <html>. Cards are always smooth.
+ *
+ *   pill    fields and buttons are 24px, so anything up to 48px tall is a pill
+ *   smooth  fields and buttons get a 12px smoothed corner, like the cards
+ *
+ * "Smooth" is Figma's 60% corner smoothing. Figma starts the curve further from
+ * the corner, at radius x (1 + smoothing). superellipse(1.78) over that length
+ * passes through the same midpoint as the plain circle.
+ * Browsers without corner-shape show the plain radius.
+ */
+:root {
+  --corner-smoothing: 0.6;
+  --corner-shape-smooth: superellipse(1.78);
+
+  --corner-control: 1.5rem;
+  --control-smoothing: 0;
+  --control-shape: round;
+}
+
+[data-corners='smooth'] {
+  --corner-control: 0.75rem;
+  --control-smoothing: var(--corner-smoothing);
+  --control-shape: var(--corner-shape-smooth);
+}
+
+@utility rounded-card {
+  border-radius: var(--corner-card);
+  @supports (corner-shape: superellipse(1.78)) {
+    border-radius: calc(var(--corner-card) * (1 + var(--corner-smoothing)));
+    corner-shape: var(--corner-shape-smooth);
+  }
+}
+
+@utility rounded-control {
+  border-radius: var(--corner-control);
+  @supports (corner-shape: superellipse(1.78)) {
+    border-radius: calc(var(--corner-control) * (1 + var(--control-smoothing)));
+    corner-shape: var(--control-shape);
+  }
+}
+
+/* An outline, not a shadow, so it also shows in Windows high contrast mode. */
+@utility focus-outline {
+  outline: 3px solid var(--ring);
+  outline-offset: 2px;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background font-sans text-base text-foreground;
+  }
+
+  :focus-visible {
+    @apply focus-outline;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
