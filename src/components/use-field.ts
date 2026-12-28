@@ -4,8 +4,9 @@ import { type ChangeEvent, useState } from 'react'
 export type Validate = (value: string) => string | undefined
 
 /**
- * Decides when an error shows: after someone leaves the field, never while they
- * type for the first time. Once shown, it updates as they correct it.
+ * Decides when an error shows: after someone leaves a field with something
+ * wrong in it, never while they type for the first time. An empty field isn't
+ * wrong until they try to go on. Once shown, it updates as they correct it.
  */
 export function useField(
   validate: Validate,
@@ -14,8 +15,10 @@ export function useField(
   format = (value: string) => value,
 ) {
   const [value, setValue] = useState(initialValue)
+  const [hasLeft, setHasLeft] = useState(false)
   const [isRevealed, setIsRevealed] = useState(false)
   const message = validate(value)
+  const showsError = isRevealed || (hasLeft && value.trim() !== '')
 
   return {
     value,
@@ -25,7 +28,7 @@ export function useField(
     /** Spread onto a TextField. */
     fieldProps: {
       value,
-      error: isRevealed ? message : undefined,
+      error: showsError ? message : undefined,
       onChange: ({ target }: ChangeEvent<HTMLInputElement>) => {
         // Tidying mid-value would throw the caret to the end, so that waits.
         const isAtEnd = target.selectionStart === target.value.length
@@ -33,7 +36,7 @@ export function useField(
       },
       onBlur: () => {
         setValue(format(value))
-        setIsRevealed(true)
+        if (value.trim() !== '') setHasLeft(true)
       },
     },
   }

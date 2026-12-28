@@ -24,6 +24,13 @@ export function CardDetails({ card }: CardDetailsProps) {
         </legend>
         <div className="grid grid-cols-1 items-start gap-x-4 gap-y-5 @sm:grid-cols-2">
           <TextField
+            label="Name on card"
+            placeholder="As shown on the card"
+            autoComplete="cc-name"
+            className="@sm:col-span-2"
+            {...card.name.fieldProps}
+          />
+          <TextField
             label="Card number"
             placeholder="1234 1234 1234 1234"
             inputMode="numeric"
@@ -45,13 +52,6 @@ export function CardDetails({ card }: CardDetailsProps) {
             inputMode="numeric"
             autoComplete="cc-csc"
             {...card.securityCode.fieldProps}
-          />
-          <TextField
-            label="Name on card"
-            placeholder="As shown on the card"
-            autoComplete="cc-name"
-            className="@sm:col-span-2"
-            {...card.name.fieldProps}
           />
         </div>
       </fieldset>

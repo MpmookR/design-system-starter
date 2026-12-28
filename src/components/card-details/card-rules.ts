@@ -34,6 +34,8 @@ export const validateCardNumber: Validate = (value) => {
 /** Cards work until the end of the month printed on them. */
 export function validateExpiry(value: string, today = new Date()) {
   const [, month, year] = value.match(/^(0[1-9]|1[0-2])\/(\d\d)$/) ?? []
+  if (/^\d\d\/\d\d$/.test(value) && !month)
+    return 'Enter a month from 01 to 12, such as 04/29'
   if (!month) return 'Enter the month and year, such as 04/29'
   const firstDayAfter = new Date(2000 + Number(year), Number(month), 1)
   if (firstDayAfter <= today) return 'This card has expired. Try another card'

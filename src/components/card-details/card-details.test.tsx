@@ -38,13 +38,23 @@ test('a card number needs its full length and check digit', () => {
 test('a card works until the end of its month', () => {
   expect(validateExpiry('04/29', new Date(2029, 3, 30))).toBeUndefined()
   expect(validateExpiry('04/29', new Date(2029, 4, 1))).toMatch(/expired/)
-  expect(validateExpiry('13/29')).toMatch(/month and year/)
+  expect(validateExpiry('20/32')).toMatch(/from 01 to 12/)
+  expect(validateExpiry('04')).toMatch(/month and year/)
 })
 
 test('the security code is longer for Amex', () => {
   expect(validateSecurityCode('123', '4242')).toBeUndefined()
   expect(validateSecurityCode('123', '3782')).toMatch(/4 digits/)
   expect(validateSecurityCode('1234', '3782')).toBeUndefined()
+})
+
+test('asks in the order people read their card', () => {
+  render(<Example />)
+  expect(
+    screen
+      .getAllByRole<HTMLInputElement>('textbox')
+      .map((field) => field.labels?.[0].textContent),
+  ).toEqual(['Name on card', 'Card number', 'Expiry date', 'Security code'])
 })
 
 test('the security code example gets longer for Amex', async () => {

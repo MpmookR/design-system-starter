@@ -45,9 +45,13 @@ export function TextFieldPage() {
             the field.
           </li>
           <li>
-            <code>useField</code> shows an error when someone leaves the field,
-            not while they type for the first time. After that, it updates as
-            they correct it.
+            <code>useField</code> shows an error when someone leaves a field
+            with something wrong in it, not while they type for the first time.
+            After that, it updates as they correct it.
+          </li>
+          <li>
+            An empty field isn’t wrong until someone tries to go on, such as by
+            pressing Next.
           </li>
           <li>
             Its text stays 16px, because iPhones zoom in on anything smaller.

@@ -141,7 +141,9 @@ test('a payment explains what is missing, a declined card, then success', async 
   const number = screen.getByRole('textbox', { name: 'Card number' })
   const pay = screen.getByRole('button', { name: 'Pay £27.50' })
   await user.click(pay)
-  await waitFor(() => expect(number).toHaveFocus())
+  await waitFor(() =>
+    expect(screen.getByRole('textbox', { name: 'Name on card' })).toHaveFocus(),
+  )
   expect(number).toBeInvalid()
 
   await user.type(number, '4000000000000002')

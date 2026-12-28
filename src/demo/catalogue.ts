@@ -182,6 +182,7 @@ export const groups: Group[] = [
           'Expiry date',
           'Security code',
           'CVC',
+          'CVV',
           'Credit card',
         ],
         Art: CardDetailsArt,
