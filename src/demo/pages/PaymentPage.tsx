@@ -23,8 +23,8 @@ export function PaymentPage() {
       <Section title="How it behaves">
         <Notes>
           <li>
-            The total shows in the title, the summary and the button, so nobody
-            pays without seeing it.
+            The total shows in the summary and on the button, so nobody pays
+            without seeing it.
           </li>
           <li>
             The summary sits above the payment at every width, so people check
