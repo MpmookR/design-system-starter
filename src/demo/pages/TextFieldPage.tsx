@@ -32,7 +32,12 @@ export function TextFieldPage() {
       <Section title="How it behaves">
         <Notes>
           <li>
-            The label, hint, input and error are linked for screen readers.
+            From top to bottom: label, input, hint, error. The hint stays when
+            an error appears, because it often holds the limits.
+          </li>
+          <li>
+            All four are linked, so screen readers read the hint and error with
+            the field.
           </li>
           <li>
             <code>useField</code> shows an error when someone leaves the field,
