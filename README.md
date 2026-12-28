@@ -1,6 +1,6 @@
 # Design system starter
 
-A small set of React components to start a project from: a text field, a button, steps and smooth corners. Brand colours, fonts and corners live in one theme file, so the same parts can carry a different brand.
+A small set of React components to start a project from: a text field, a button, steps, an order summary, payment details and smooth corners. Brand colours, fonts and corners live in one theme file, so the same parts can carry a different brand.
 
 ![The overview in the Signature theme, with a filter and groups on the left and a drawing for each part](doc/overview.png)
 
@@ -53,6 +53,7 @@ Components measure the space they're in, not the screen, so they also work in a 
 | `StepLayout` | A progress bar above the content, which opens the full list | From 56rem, the full list beside the content |
 | `ActionRow` | Main button full width, with the way back under it | From 28rem, main button in the right half, way back on the left |
 | `TextField` | Full width | Full width. Its text stays 16px, because iPhones zoom in on anything smaller |
+| `CardDetails` | One field per row | From 24rem, expiry date and security code side by side |
 | `Button` | At least 44px tall. The label wraps when text is enlarged | The same |
 
 ### Text field
@@ -67,6 +68,23 @@ Components measure the space they're in, not the screen, so they also work in a 
 - **Not ready:** looks inactive but can still be pressed, so the form can explain what's missing. Screen readers call it unavailable, so the form must move focus to the first problem.
 - **Loading:** ignores more presses, keeps focus and reads out its new label.
 - **Disabled:** can't be pressed or focused. Use it only when the reason is already clear on screen.
+
+### Summary
+
+- The total always shows. The heading opens the full list.
+- While closed, the list is hidden from the keyboard and screen readers too.
+
+### Card details
+
+- `useCardDetails` holds the values, adds the spaces and slash, and checks length, check digit and expiry date.
+- It lets browsers fill in a saved card, and knows Amex has 15 digits and a longer security code.
+- For real payments, use your payment provider's own card fields, so card numbers never reach your code.
+
+### Wallet buttons
+
+- Apple Pay and Google Pay buttons for demos. They can be pressed, but no payment starts.
+- Google's script draws its button. If it's blocked, the button is left out.
+- The colours and wording belong to Apple and Google. Only the corners follow the theme.
 
 ### Steps
 

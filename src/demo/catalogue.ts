@@ -6,24 +6,32 @@ import {
   BrandArt,
   ButtonArt,
   CardArt,
+  CardDetailsArt,
   ColourArt,
   CornersArt,
   GiftOrderArt,
+  PaymentArt,
   StepsArt,
+  SummaryArt,
   TextFieldArt,
   TypeArt,
+  WalletButtonsArt,
 } from './illustrations'
 import { AccessibilityPage } from './pages/AccessibilityPage'
 import { ActionRowPage } from './pages/ActionRowPage'
 import { BrandPage } from './pages/BrandPage'
 import { ButtonPage } from './pages/ButtonPage'
+import { CardDetailsPage } from './pages/CardDetailsPage'
 import { CardPage } from './pages/CardPage'
 import { ColourPage } from './pages/ColourPage'
 import { CornersPage } from './pages/CornersPage'
 import { GiftOrderPage } from './pages/GiftOrderPage'
+import { PaymentPage } from './pages/PaymentPage'
 import { StepsPage } from './pages/StepsPage'
+import { SummaryPage } from './pages/SummaryPage'
 import { TextFieldPage } from './pages/TextFieldPage'
 import { TypePage } from './pages/TypePage'
+import { WalletButtonsPage } from './pages/WalletButtonsPage'
 import type { Theme } from './theme-values'
 
 export interface Page {
@@ -153,6 +161,21 @@ export const groups: Group[] = [
         Content: CardPage,
       },
       {
+        id: 'card-details',
+        name: 'Card details',
+        summary: 'Asks for a payment card, and catches typing mistakes early.',
+        keywords: [
+          'Payment',
+          'Card number',
+          'Expiry date',
+          'Security code',
+          'CVC',
+          'Credit card',
+        ],
+        Art: CardDetailsArt,
+        Content: CardDetailsPage,
+      },
+      {
         id: 'steps',
         name: 'Steps',
         summary:
@@ -167,6 +190,21 @@ export const groups: Group[] = [
         ],
         Art: StepsArt,
         Content: StepsPage,
+      },
+      {
+        id: 'summary',
+        name: 'Summary',
+        summary: 'Shows what someone will pay, and opens to show why.',
+        keywords: [
+          'Order summary',
+          'Total',
+          'Basket',
+          'Expand',
+          'Collapse',
+          'Accordion',
+        ],
+        Art: SummaryArt,
+        Content: SummaryPage,
       },
       {
         id: 'text-field',
@@ -185,6 +223,14 @@ export const groups: Group[] = [
         Art: TextFieldArt,
         Content: TextFieldPage,
       },
+      {
+        id: 'wallet-buttons',
+        name: 'Wallet buttons',
+        summary: 'Quick payment with Apple Pay or Google Pay.',
+        keywords: ['Apple Pay', 'Google Pay', 'Express checkout', 'Payment'],
+        Art: WalletButtonsArt,
+        Content: WalletButtonsPage,
+      },
     ],
   },
   {
@@ -196,10 +242,26 @@ export const groups: Group[] = [
       {
         id: 'gift-order',
         name: 'Gift card order',
-        summary: 'A short order in three steps that uses every component.',
+        summary:
+          'A short order in three steps, from the amount to a final check.',
         keywords: ['Form', 'Checkout', 'Phone', 'iPad', 'Desktop', 'Example'],
         Art: GiftOrderArt,
         Content: GiftOrderPage,
+      },
+      {
+        id: 'payment',
+        name: 'Payment',
+        summary:
+          'A summary of the order, then a quick way to pay or card details.',
+        keywords: [
+          'Checkout',
+          'Declined',
+          'Receipt',
+          'Order summary',
+          'Apple Pay',
+        ],
+        Art: PaymentArt,
+        Content: PaymentPage,
       },
     ],
   },

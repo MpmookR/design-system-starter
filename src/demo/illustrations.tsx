@@ -107,6 +107,38 @@ export const TextFieldArt = () => (
   </Art>
 )
 
+export const SummaryArt = () => (
+  <Art>
+    <rect x="34" y="12" width="92" height="66" rx="12" />
+    <path d="M48 28h30M104 26l5 5 5-5" />
+    <path d="M36 44h88" strokeWidth="3" />
+    <path d="M48 56h22M102 56h12M48 67h16M102 67h12" strokeWidth="3" />
+  </Art>
+)
+
+export const CardDetailsArt = () => (
+  <Art>
+    <rect x="34" y="16" width="92" height="58" rx="10" />
+    <rect x="34" y="28" width="92" height="12" {...solid} />
+    <path d="M48 58h6M62 58h6M76 58h6M104 58h8" />
+  </Art>
+)
+
+export const WalletButtonsArt = () => (
+  <Art>
+    <rect x="32" y="16" width="96" height="24" rx="12" {...solid} />
+    <rect x="34" y="50" width="92" height="22" rx="11" />
+    <path d="M70 61h20" />
+  </Art>
+)
+
+export const PaymentArt = () => (
+  <Art>
+    <path d="M66 40V28a14 14 0 0 1 28 0v12" />
+    <rect x="50" y="40" width="60" height="40" rx="10" {...solid} />
+  </Art>
+)
+
 export const GiftOrderArt = () => (
   <Art>
     <rect x="54" y="6" width="52" height="78" rx="10" />

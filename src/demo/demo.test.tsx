@@ -73,7 +73,7 @@ test('the filter finds a page by name, then by what is on it', () => {
     findPages(groups, query).flatMap(({ matches }) =>
       matches.map(({ page, because }) => [page.id, because]),
     )
-  expect(find(' BUTT ')).toEqual([['button', undefined]])
+  expect(find(' TEXT F ')).toEqual([['text-field', undefined]])
   expect(find('loading')).toEqual([['button', 'Loading']])
   expect(find('zebra')).toEqual([])
 })
@@ -133,3 +133,47 @@ test.each(pages.map(({ id, name }) => [id, name]))(
     expect(await axe(container)).toHaveNoViolations()
   },
 )
+
+test('a payment explains what is missing, a declined card, then success', async () => {
+  const user = userEvent.setup()
+  const { container } = render(<DemoPage />)
+  await visit('payment')
+  const email = screen.getByRole('textbox', { name: 'Email for your receipt' })
+  const number = screen.getByRole('textbox', { name: 'Card number' })
+  const pay = screen.getByRole('button', { name: 'Pay £27.50' })
+  await user.click(pay)
+  await waitFor(() => expect(email).toHaveFocus())
+  expect(number).toBeInvalid()
+
+  await user.type(email, 'sam@example.com')
+  await user.type(number, '4000000000000002')
+  await user.type(screen.getByRole('textbox', { name: 'Expiry date' }), '1299')
+  await user.type(screen.getByRole('textbox', { name: 'Security code' }), '123')
+  await user.type(screen.getByRole('textbox', { name: 'Name on card' }), 'Sam')
+  await user.click(pay)
+  expect(
+    await screen.findByText(/declined this card/, {}, { timeout: 3000 }),
+  ).toBeVisible()
+  expect(await axe(container)).toHaveNoViolations()
+
+  await user.clear(number)
+  await user.type(number, '4242424242424242')
+  await user.click(pay)
+  const paid = await screen.findByRole(
+    'heading',
+    { name: 'You’ve paid £27.50' },
+    { timeout: 3000 },
+  )
+  await waitFor(() => expect(paid).toHaveFocus())
+}, 15_000)
+
+test('quick payment skips the form', async () => {
+  render(<DemoPage />)
+  await visit('payment')
+  await userEvent.click(
+    screen.getByRole('button', { name: 'Pay with Apple Pay' }),
+  )
+  expect(
+    screen.getByRole('heading', { name: 'You’ve paid £27.50' }),
+  ).toBeVisible()
+})
