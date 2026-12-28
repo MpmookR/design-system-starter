@@ -4,34 +4,10 @@ import { describe, expect, test } from 'vitest'
 
 import { contrast } from '@/lib/contrast'
 
+import { interfacePairs, textPairs } from './pairs'
+
 const folder = `${process.cwd()}/src/theme`
 const files = readdirSync(folder).filter((file) => file.endsWith('.css'))
-
-/** Text on its background: WCAG 2.2 AA needs 4.5:1. */
-const textPairs = [
-  ['foreground', 'background'],
-  ['foreground', 'surface'],
-  ['foreground', 'selected'],
-  ['muted-foreground', 'background'],
-  ['muted-foreground', 'surface'],
-  ['primary-foreground', 'primary'],
-  ['primary-foreground', 'primary-hover'],
-  ['current-foreground', 'current'],
-  ['attention-foreground', 'attention'],
-  ['danger', 'background'],
-  ['danger', 'surface'],
-  ['disabled-foreground', 'disabled'],
-]
-
-/** Edges and indicators: 3:1. */
-const interfacePairs = [
-  ['border', 'background'],
-  ['border', 'surface'],
-  ['ring', 'background'],
-  ['ring', 'surface'],
-  ['primary', 'background'],
-  ['primary', 'surface'],
-]
 
 test('there is at least one theme to check', () => {
   expect(files.length).toBeGreaterThan(0)

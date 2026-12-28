@@ -2,9 +2,9 @@
 
 A small set of React components to start a project from: a text field, a button, steps and smooth corners. Brand colours, fonts and corners live in one theme file, so the same parts can carry a different brand.
 
-![The demo page in the Signature theme](doc/signature.png)
+![The overview in the Signature theme, with a filter and groups on the left and a drawing for each part](doc/overview.png)
 
-![The same page in the Plain theme, with smooth fields and buttons](doc/plain.png)
+![The text field page in the Plain theme, found by filtering for “error”](doc/filter.png)
 
 ## Run it
 
@@ -21,6 +21,16 @@ npm run dev
 | Build | `npm run build` |
 
 Built with React, TypeScript, Tailwind CSS 4 and Vitest.
+
+## Find a part
+
+`npm run dev` opens the reference site. Each part has its own page and link, such as `#button`.
+
+- **Filter** matches names and what's on the page, so "error" finds the text field.
+- **Overview** shows every part as a drawing, in the same groups as the sidebar.
+- **Display** changes the theme, corners and text size everywhere.
+
+To add a part, write its page in `src/demo/pages`, draw it in `src/demo/illustrations.tsx`, and add an entry to `src/demo/catalogue.ts`. The sidebar, overview, filter and accessibility tests pick it up from there.
 
 ## Start a new brand
 
@@ -75,6 +85,6 @@ The target is WCAG 2.2 AA. Focus uses an outline, so it also shows in Windows hi
 
 | Folder | What's in it |
 | --- | --- |
-| `src/theme` | One file per brand, and the contrast tests |
+| `src/theme` | One file per brand, and the contrast pairs and tests |
 | `src/components` | The reusable parts. They know nothing about the demo |
-| `src/demo` | The demo page and its gift card order |
+| `src/demo` | The reference site: its catalogue, pages and gift card order |
