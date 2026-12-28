@@ -24,6 +24,10 @@ test('describes the input with its prefix, hint and error', async () => {
   const input = screen.getByRole('textbox', { name: 'Amount' })
   expect(input).toBeInvalid()
   expect(input).toHaveAccessibleDescription(`£ Whole pounds ${message}`)
+  const hint = screen.getByText('Whole pounds')
+  expect(input.compareDocumentPosition(hint)).toBe(
+    Node.DOCUMENT_POSITION_FOLLOWING,
+  )
   expect(await axe(container)).toHaveNoViolations()
 })
 

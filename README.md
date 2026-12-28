@@ -57,7 +57,8 @@ Components measure the space they're in, not the screen, so they also work in a 
 
 ### Text field
 
-- The label, hint, input and error are linked for screen readers.
+- From top to bottom: label, input, hint, error. The hint stays when an error appears, because it often holds the limits.
+- All four are linked, so screen readers read the hint and error with the field.
 - `useField` shows an error when someone leaves the field, not while they type for the first time. After that, it updates as they correct it.
 - Labels and hints start 16px in, level with the text inside the field.
 

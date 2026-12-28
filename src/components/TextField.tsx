@@ -41,16 +41,9 @@ export function TextField({
   return (
     <div className={className}>
       {/* Text starts 16px in, level with the text in the field. */}
-      <div className="mb-2 grid gap-1 px-4">
-        <label htmlFor={fieldId} className="font-medium">
-          {label}
-        </label>
-        {hint && (
-          <p id={hintId} className="text-sm text-muted-foreground">
-            {hint}
-          </p>
-        )}
-      </div>
+      <label htmlFor={fieldId} className="mb-2 block px-4 font-medium">
+        {label}
+      </label>
 
       <div
         className={cn(
@@ -75,6 +68,13 @@ export function TextField({
         />
         {suffix}
       </div>
+
+      {/* Stays when an error shows below it, because it often holds the limits. */}
+      {hint && (
+        <p id={hintId} className="mt-2 px-4 text-sm text-muted-foreground">
+          {hint}
+        </p>
+      )}
 
       {/* Always on the page, so screen readers notice when a message arrives. */}
       <div aria-live="polite">
