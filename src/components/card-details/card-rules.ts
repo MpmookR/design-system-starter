@@ -1,7 +1,7 @@
 import type { Validate } from '../use-field'
 
 const digitsOf = (value: string) => value.replace(/\D/g, '')
-const isAmex = (number: string) => /^3[47]/.test(digitsOf(number))
+export const isAmex = (number: string) => /^3[47]/.test(digitsOf(number))
 
 /** Groups digits as they're printed: 4-4-4-4, or 4-6-5 for Amex. */
 export function formatCardNumber(value: string) {
@@ -26,7 +26,8 @@ export const validateCardNumber: Validate = (value) => {
   const isRightLength = isAmex(digits)
     ? digits.length === 15
     : digits.length >= 13 && digits.length <= 19
-  if (!isRightLength) return 'Enter the full number on your card'
+  if (!isRightLength)
+    return 'Enter the full number, such as 1234 1234 1234 1234'
   if (!passesLuhn(digits)) return 'Check the card number for a typing mistake'
 }
 

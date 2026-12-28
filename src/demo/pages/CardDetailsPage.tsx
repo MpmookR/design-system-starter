@@ -18,6 +18,10 @@ export function CardDetailsPage() {
       <Section title="How it behaves">
         <Notes>
           <li>
+            Examples sit inside the fields, so the space underneath is only for
+            errors. The labels always stay, and each error says what to enter.
+          </li>
+          <li>
             Spaces and the slash are added for you, and pasted numbers are
             tidied.
           </li>

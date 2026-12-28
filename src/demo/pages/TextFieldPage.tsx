@@ -32,6 +32,11 @@ export function TextFieldPage() {
       <Section title="How it behaves">
         <Notes>
           <li>
+            Use a hint for anything someone needs while they type, such as the
+            limits. Use a <code>placeholder</code> only for an example of a
+            familiar format, such as MM/YY, because it goes once they start.
+          </li>
+          <li>
             From top to bottom: label, input, hint, error. The hint stays when
             an error appears, because it often holds the limits.
           </li>

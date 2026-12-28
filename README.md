@@ -59,6 +59,7 @@ Components measure the space they're in, not the screen, so they also work in a 
 ### Text field
 
 - From top to bottom: label, input, hint, error. The hint stays when an error appears, because it often holds the limits.
+- Use a hint for anything someone needs while they type. Use a `placeholder` only for an example of a familiar format, such as MM/YY, because it goes once they start.
 - All four are linked, so screen readers read the hint and error with the field.
 - `useField` shows an error when someone leaves the field, not while they type for the first time. After that, it updates as they correct it.
 - Labels and hints start 16px in, level with the text inside the field.
@@ -76,6 +77,7 @@ Components measure the space they're in, not the screen, so they also work in a 
 
 ### Card details
 
+- Examples sit inside the fields, and errors appear underneath. The labels always stay.
 - `useCardDetails` holds the values, adds the spaces and slash, and checks length, check digit and expiry date.
 - It lets browsers fill in a saved card, and knows Amex has 15 digits and a longer security code.
 - For real payments, use your payment provider's own card fields, so card numbers never reach your code.

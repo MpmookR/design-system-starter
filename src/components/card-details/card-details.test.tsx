@@ -47,6 +47,17 @@ test('the security code is longer for Amex', () => {
   expect(validateSecurityCode('1234', '3782')).toBeUndefined()
 })
 
+test('the security code example gets longer for Amex', async () => {
+  render(<Example />)
+  const code = screen.getByRole('textbox', { name: 'Security code' })
+  expect(code).toHaveAttribute('placeholder', '123')
+  await userEvent.type(
+    screen.getByRole('textbox', { name: 'Card number' }),
+    '37',
+  )
+  expect(code).toHaveAttribute('placeholder', '1234')
+})
+
 test('formats while typing, and leaves the caret alone mid-number', async () => {
   const user = userEvent.setup()
   const { container } = render(<Example />)
