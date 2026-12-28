@@ -1,17 +1,32 @@
 # Design system starter
 
-A small set of React components to start a project from: a text field, a button, steps, an order summary, payment details and smooth corners. Brand colours, fonts and corners live in one theme file, so the same parts can carry a different brand.
+A reusable set of React components to start a project from, with a reference site to browse them. Colours, fonts and corners live in one theme file, so the same parts can carry a different brand.
 
 ![The overview in the Signature theme, with a filter and groups on the left and a drawing for each part](doc/overview.png)
 
 ![The text field page in the Plain theme, found by filtering for “error”](doc/filter.png)
 
+## What's inside
+
+| Group | Parts |
+| --- | --- |
+| Foundations | Colour, type and corners |
+| Components | Action row, address, button, card, warning card, card details, checkbox, page overlay, steps, summary, text field and wallet buttons |
+| Patterns | A gift card order in three steps, and a payment screen |
+| Themes | Signature and Plain |
+
 ## Run it
 
+You need an LTS version of Node.js, such as 24.15 or later.
+
 ```sh
+git clone https://github.com/MpmookR/design-system-starter.git
+cd design-system-starter
 npm install
 npm run dev
 ```
+
+Then open the address it prints, usually http://localhost:5173.
 
 | Task | Command |
 | --- | --- |
@@ -24,7 +39,7 @@ Built with React, TypeScript, Tailwind CSS 4 and Vitest.
 
 ## Find a part
 
-`npm run dev` opens the reference site. Each part has its own page and link, such as `#button`.
+Each part on the reference site has its own page and link, such as `#button`.
 
 - **Filter** matches names and what's on the page, so "error" finds the text field.
 - **Overview** shows every part as a drawing, in the same groups as the sidebar.
@@ -40,13 +55,15 @@ To add a part, write its page in `src/demo/pages`, draw it in `src/demo/illustra
 4. In `index.html`, set `data-theme` to the new name, and `data-corners` to `pill` or `smooth`.
 5. Run `npm test`. It fails if any text is under 4.5:1, or any edge or focus ring is under 3:1.
 
-To reuse the components in another project, copy `src/components`, `src/lib/cn.ts`, `src/theme` and `src/index.css`. They need `tailwindcss`, `class-variance-authority`, `clsx`, `tailwind-merge` and `lucide-react`, and the `@` import path from `vite.config.ts`.
+To reuse the components in another project, copy `src/components`, `src/lib/cn.ts`, `src/theme` and `src/index.css`. To run their tests there too, copy `src/lib/contrast.ts` and `src/test`.
+
+They need `tailwindcss`, `class-variance-authority`, `clsx`, `tailwind-merge` and `lucide-react`, and the `@` import path from `vite.config.ts`.
 
 ## How each part behaves
 
 ### At different sizes
 
-Components measure the space they're in, not the screen, so they also work in a side panel or a split view. The breakpoints are in `rem`, so enlarged text moves people to the roomier layout.
+Components measure the space they're in, not the screen, so they also work in a side panel or a split view. The breakpoints are in `rem`, so enlarged text gets the narrow layout instead of being cut off.
 
 | Component | Narrow | Wide |
 | --- | --- | --- |
@@ -113,6 +130,12 @@ Components measure the space they're in, not the screen, so they also work in a 
 - A step is to do, done or needs attention. Each has its own shape as well as colour.
 - Choosing a step from the bar closes the list and returns focus to the bar.
 
+### Payment pattern
+
+- From top to bottom: summary, quick payment, card details, billing address, then the pay button.
+- The billing address starts as the delivery address. Unticking it asks for another one.
+- It's a demo. No payment starts, and nothing is sent or saved. 4242 4242 4242 4242 goes through and 4000 0000 0000 0002 is declined.
+
 ### Corners
 
 - Cards have Figma's 60% corner smoothing, through CSS `corner-shape`. Browsers without it show a normal rounded corner of the same size.
@@ -128,4 +151,7 @@ The target is WCAG 2.2 AA. Focus uses an outline, so it also shows in Windows hi
 | --- | --- |
 | `src/theme` | One file per brand, and the contrast pairs and tests |
 | `src/components` | The reusable parts. They know nothing about the demo |
-| `src/demo` | The reference site: its catalogue, pages and gift card order |
+| `src/demo` | The reference site: its catalogue, pages and patterns |
+| `src/lib` | Small helpers for class names and contrast |
+| `src/test` | Shared test setup. Each test sits beside the file it checks |
+| `doc` | The pictures in this README |
