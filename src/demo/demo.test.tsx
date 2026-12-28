@@ -138,14 +138,12 @@ test('a payment explains what is missing, a declined card, then success', async 
   const user = userEvent.setup()
   const { container } = render(<DemoPage />)
   await visit('payment')
-  const email = screen.getByRole('textbox', { name: 'Email for your receipt' })
   const number = screen.getByRole('textbox', { name: 'Card number' })
   const pay = screen.getByRole('button', { name: 'Pay £27.50' })
   await user.click(pay)
-  await waitFor(() => expect(email).toHaveFocus())
+  await waitFor(() => expect(number).toHaveFocus())
   expect(number).toBeInvalid()
 
-  await user.type(email, 'sam@example.com')
   await user.type(number, '4000000000000002')
   await user.type(screen.getByRole('textbox', { name: 'Expiry date' }), '1299')
   await user.type(screen.getByRole('textbox', { name: 'Security code' }), '123')
@@ -176,4 +174,17 @@ test('quick payment skips the form', async () => {
   expect(
     screen.getByRole('heading', { name: 'You’ve paid £27.50' }),
   ).toBeVisible()
+})
+
+test('a different billing address is asked for before paying', async () => {
+  const user = userEvent.setup()
+  const { container } = render(<DemoPage />)
+  await visit('payment')
+  expect(screen.queryByRole('textbox', { name: 'Postcode' })).toBeNull()
+  await user.click(
+    screen.getByRole('checkbox', { name: 'Same as delivery address' }),
+  )
+  await user.click(screen.getByRole('button', { name: 'Pay £27.50' }))
+  expect(screen.getByRole('textbox', { name: 'Postcode' })).toBeInvalid()
+  expect(await axe(container)).toHaveNoViolations()
 })

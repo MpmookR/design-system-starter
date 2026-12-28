@@ -53,6 +53,7 @@ Components measure the space they're in, not the screen, so they also work in a 
 | `StepLayout` | A progress bar above the content, which opens the full list | From 56rem, the full list beside the content |
 | `ActionRow` | Main button full width, with the way back under it | From 28rem, main button in the right half, way back on the left |
 | `TextField` | Full width | Full width. Its text stays 16px, because iPhones zoom in on anything smaller |
+| `AddressFields` | One field per row | From 24rem, town and postcode side by side |
 | `CardDetails` | One field per row | From 24rem, expiry date and security code side by side |
 | `Button` | At least 44px tall. The label wraps when text is enlarged | The same |
 
@@ -81,6 +82,15 @@ Components measure the space they're in, not the screen, so they also work in a 
 - `useCardDetails` holds the values, adds the spaces and slash, and checks length, check digit and expiry date.
 - It lets browsers fill in a saved card, and knows Amex has 15 digits and a longer security code.
 - For real payments, use your payment provider's own card fields, so card numbers never reach your code.
+
+### Address
+
+- UK addresses. `purpose` tells browsers whether to fill in the billing or delivery address.
+- If you already have an address, offer it first with a `Checkbox`, as the payment pattern does.
+
+### Checkbox
+
+- One yes or no choice. The whole row can be pressed.
 
 ### Wallet buttons
 

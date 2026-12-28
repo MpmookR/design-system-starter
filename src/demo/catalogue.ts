@@ -3,10 +3,12 @@ import type { ComponentType } from 'react'
 import {
   AccessibilityArt,
   ActionRowArt,
+  AddressArt,
   BrandArt,
   ButtonArt,
   CardArt,
   CardDetailsArt,
+  CheckboxArt,
   ColourArt,
   CornersArt,
   GiftOrderArt,
@@ -19,10 +21,12 @@ import {
 } from './illustrations'
 import { AccessibilityPage } from './pages/AccessibilityPage'
 import { ActionRowPage } from './pages/ActionRowPage'
+import { AddressPage } from './pages/AddressPage'
 import { BrandPage } from './pages/BrandPage'
 import { ButtonPage } from './pages/ButtonPage'
 import { CardDetailsPage } from './pages/CardDetailsPage'
 import { CardPage } from './pages/CardPage'
+import { CheckboxPage } from './pages/CheckboxPage'
 import { ColourPage } from './pages/ColourPage'
 import { CornersPage } from './pages/CornersPage'
 import { GiftOrderPage } from './pages/GiftOrderPage'
@@ -138,6 +142,14 @@ export const groups: Group[] = [
         Content: ActionRowPage,
       },
       {
+        id: 'address',
+        name: 'Address',
+        summary: 'Asks for a UK address, for billing or delivery.',
+        keywords: ['Billing address', 'Delivery address', 'Postcode'],
+        Art: AddressArt,
+        Content: AddressPage,
+      },
+      {
         id: 'button',
         name: 'Button',
         summary: 'Starts an action, and explains itself when it can’t.',
@@ -174,6 +186,14 @@ export const groups: Group[] = [
         ],
         Art: CardDetailsArt,
         Content: CardDetailsPage,
+      },
+      {
+        id: 'checkbox',
+        name: 'Checkbox',
+        summary: 'Asks one yes or no question.',
+        keywords: ['Tick', 'Toggle', 'Same as delivery'],
+        Art: CheckboxArt,
+        Content: CheckboxPage,
       },
       {
         id: 'steps',
@@ -257,6 +277,7 @@ export const groups: Group[] = [
           'Checkout',
           'Declined',
           'Receipt',
+          'Billing address',
           'Order summary',
           'Apple Pay',
         ],

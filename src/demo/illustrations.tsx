@@ -107,6 +107,20 @@ export const TextFieldArt = () => (
   </Art>
 )
 
+export const AddressArt = () => (
+  <Art>
+    <path d="M80 80c14-16 24-27 24-42a24 24 0 0 0-48 0c0 15 10 26 24 42Z" />
+    <circle cx="80" cy="38" r="8" {...solid} />
+  </Art>
+)
+
+export const CheckboxArt = () => (
+  <Art>
+    <rect x="34" y="28" width="34" height="34" rx="7" />
+    <path d="m43 45 7 7 11-13M84 45h42" />
+  </Art>
+)
+
 export const SummaryArt = () => (
   <Art>
     <rect x="34" y="12" width="92" height="66" rx="12" />

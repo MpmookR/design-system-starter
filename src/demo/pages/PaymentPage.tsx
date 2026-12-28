@@ -27,12 +27,21 @@ export function PaymentPage() {
             pays without seeing it.
           </li>
           <li>
-            The summary sits above the form, or beside it from 48rem. It starts
-            closed so the form comes first.
+            The summary sits above the payment at every width, so people check
+            their order before they pay. It starts closed to keep the page
+            short.
           </li>
           <li>
             Quick payment comes before the card form, because it’s the least
             work. In this demo it goes straight to the end.
+          </li>
+          <li>
+            The billing address starts as the delivery address, so most people
+            don’t type it twice. Unticking it asks for another one.
+          </li>
+          <li>
+            It doesn’t ask for an email, because an order already has one by
+            this point. The receipt goes there.
           </li>
           <li>
             Pressing Pay too early shows what’s missing and moves to the first
@@ -54,7 +63,8 @@ export function PaymentPage() {
             ['summary', 'Summary'],
             ['wallet-buttons', 'Wallet buttons'],
             ['card-details', 'Card details'],
-            ['text-field', 'Text field'],
+            ['checkbox', 'Checkbox'],
+            ['address', 'Address'],
             ['button', 'Button'],
           ].map(([id, name]) => (
             <li key={id}>
