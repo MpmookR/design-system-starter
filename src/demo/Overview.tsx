@@ -1,5 +1,3 @@
-import { LinkIcon } from 'lucide-react'
-
 import { cn } from '@/lib/cn'
 
 import { groups } from './catalogue'
@@ -23,22 +21,13 @@ export function Overview() {
 
       {groups.map((group) => (
         <section key={group.id} aria-labelledby={group.id}>
-          <div className="flex items-center gap-2">
-            <h2
-              id={group.id}
-              tabIndex={-1}
-              className="scroll-mt-8 font-heading text-3xl font-semibold outline-none"
-            >
-              {group.name}
-            </h2>
-            <a
-              href={`#${group.id}`}
-              aria-label={`Link to ${group.name}`}
-              className="grid size-8 place-items-center rounded-full text-muted-foreground hover:text-foreground"
-            >
-              <LinkIcon aria-hidden className="size-4" />
-            </a>
-          </div>
+          <h2
+            id={group.id}
+            tabIndex={-1}
+            className="scroll-mt-8 font-heading text-3xl font-semibold outline-none"
+          >
+            {group.name}
+          </h2>
           <p className="mt-2 max-w-prose">{group.summary}</p>
           <ul className="mt-6 grid grid-cols-1 gap-x-5 gap-y-8 @xs:grid-cols-2 @3xl:grid-cols-3">
             {group.pages.map(({ id, name, Art }) => (
