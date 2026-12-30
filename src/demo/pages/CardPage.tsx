@@ -1,6 +1,6 @@
 import { Card, WarningCard } from '@/components'
 
-import { Code, Notes, Section } from '../PageParts'
+import { Code, Fact, Facts, Section } from '../PageParts'
 import { ProductExample } from '../ProductExample'
 
 export function CardPage() {
@@ -13,75 +13,72 @@ export function CardPage() {
       </Section>
       <Section title="Product card">
         <ProductExample />
-        <Notes>
-          <li>
-            Put several in a <code>CardGrid</code>. It’s a list, so screen
-            readers say how many there are, and the prices line up however long
-            the text is.
-          </li>
-          <li>
-            The name links to the product, and pressing anywhere else on the
-            card opens it too. Here they all open the gift card order.
-          </li>
-          <li>
-            Once one is added, the plus becomes a quantity picker, so people can
-            see it worked and change their mind. The new number is read out.
-          </li>
-          <li>
-            While the basket is saving, more presses are ignored. The medium
-            card shows this.
-          </li>
-          <li>
-            When it’s sold out, the picture fades under a “Sold out” label and
-            the plus is greyed out and can’t be pressed. The name stays strong,
-            because it still opens the product.
-          </li>
-          <li>
-            A photo fills the space and loses its edges, so keep the product in
-            the middle. For a cut-out with a clear background, use{' '}
-            <code>imageFit="contain"</code> to show all of it on the theme’s
+        <Facts>
+          <Fact label="Several cards">
+            Put them in a <code>CardGrid</code>. The prices line up, and screen
+            readers say how many there are.
+          </Fact>
+          <Fact label="Open">
+            Press the name or anywhere on the card. Here, it goes to the gift
+            card order.
+          </Fact>
+          <Fact label="Add">
+            The plus becomes − 1 +. Screen readers hear the new number.
+          </Fact>
+          <Fact label="Loading">
+            More presses are ignored. Try it on the medium card.
+          </Fact>
+          <Fact label="Sold out">
+            The picture fades and the plus turns off. The card still opens the
+            product.
+          </Fact>
+          <Fact label="Photo">
+            It fills the space, so keep the product in the middle.
+          </Fact>
+          <Fact label="Cut-out">
+            Use <code>imageFit="contain"</code> to show all of it on the theme’s
             tint.
-          </li>
-        </Notes>
+          </Fact>
+        </Facts>
       </Section>
       <Section title="Warning card">
         <WarningCard title="Allergy" headingLevel={3} className="max-w-md">
           <p>Rubber accelerators</p>
         </WarningCard>
-        <Notes>
-          <li>
-            Use it for something people must not miss, such as an allergy. Name
-            the topic in the title and the detail underneath.
-          </li>
-          <li>
-            Keep it to one or two on a screen. If everything is a warning,
-            nothing is.
-          </li>
-          <li>
-            The icon and a hidden “Warning” for screen readers mean it doesn’t
-            rely on colour.
-          </li>
-          <li>For a mistake in a form, show the error on the field instead.</li>
-        </Notes>
+        <Facts>
+          <Fact label="Use it for">
+            Something people must not miss, such as an allergy.
+          </Fact>
+          <Fact label="Write">
+            The topic in the title, and the detail underneath.
+          </Fact>
+          <Fact label="How many">
+            One or two on a screen. If everything is a warning, nothing is.
+          </Fact>
+          <Fact label="Without colour">
+            The icon says it’s a warning, and screen readers hear “Warning”.
+          </Fact>
+          <Fact label="Not for">
+            Mistakes in a form. Show the error on the field instead.
+          </Fact>
+        </Facts>
       </Section>
-      <Section title="How they behave">
-        <Notes>
-          <li>
+      <Section title="All cards">
+        <Facts>
+          <Fact label="Size">
             They fill the space they’re given and grow with their content.
-          </li>
-          <li>
-            They have 20px of space inside, or 16px around fields and steps,
-            which bring space of their own.
-          </li>
-          <li>
-            Their corners are always smooth, whatever fields and buttons use.
-            See{' '}
+          </Fact>
+          <Fact label="Space inside">
+            20px, or 16px around fields and steps.
+          </Fact>
+          <Fact label="Corners">
+            Always smooth. See{' '}
             <a href="#corners" className="underline">
               Corners
             </a>
             .
-          </li>
-        </Notes>
+          </Fact>
+        </Facts>
       </Section>
       <Section title="Code">
         <Code>{`<Card>
