@@ -11,7 +11,7 @@ A reusable set of React components to start a project from, with a reference sit
 | Group | Parts |
 | --- | --- |
 | Foundations | Colour, type and corners |
-| Components | Action row, address, button, card, product card, warning card, card details, checkbox, page overlay, steps, summary, text field and wallet buttons |
+| Components | Action row, address, button, card, card grid, product card, warning card, card details, checkbox, page overlay, steps, summary, text field and wallet buttons |
 | Patterns | A gift card order in three steps, and a payment screen |
 | Themes | Signature and Plain |
 
@@ -115,10 +115,16 @@ Components measure the space they're in, not the screen, so they also work in a 
 - Opens over the page as a native `dialog`. Close it with its button, Escape or a press outside.
 - Focus moves to the title, stays inside, and goes back to where it was.
 
+### Card
+
+- 20px of space inside, or 16px around fields and steps, which bring space of their own.
+
 ### Product card
 
-- A picture, a name, what sets it apart, a price and an add button. In a row, the prices line up at the bottom.
-- The button only shows a plus, so its hidden label names the product. Say on the page that it was added.
+- Put several in a `CardGrid`. It's a list with equal heights, so the prices line up and screen readers say how many there are.
+- The name links to the product, and the whole card opens it.
+- Once one is added, the plus becomes a quantity picker. The new number is read out.
+- `isLoading` ignores more presses. `isSoldOut` says so in words and removes the buttons.
 
 ### Warning card
 

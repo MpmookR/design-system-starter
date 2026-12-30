@@ -5,6 +5,7 @@ export const textPairs = [
   ['foreground', 'selected'],
   ['muted-foreground', 'background'],
   ['muted-foreground', 'surface'],
+  ['primary', 'surface'],
   ['primary-foreground', 'primary'],
   ['primary-foreground', 'primary-hover'],
   ['current-foreground', 'current'],
@@ -22,6 +23,5 @@ export const interfacePairs = [
   ['ring', 'background'],
   ['ring', 'surface'],
   ['primary', 'background'],
-  ['primary', 'surface'],
   ['warning-icon', 'warning'],
 ] as const

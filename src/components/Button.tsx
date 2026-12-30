@@ -18,6 +18,11 @@ export const buttonVariants = cva(
       size: {
         md: 'min-h-11 px-5',
         lg: 'min-h-12 px-6',
+        /**
+         * For an icon alone. Give the button an aria-label. In px, so a row of
+         * them still fits a phone when text is enlarged. The icon still grows.
+         */
+        icon: 'size-[48px] shrink-0 p-0',
       },
       isQuiet: {
         true: 'border-transparent bg-disabled text-disabled-foreground shadow-none hover:bg-disabled',
@@ -75,7 +80,7 @@ export function Button({
         {isLoading ? (
           <>
             <LoaderCircleIcon aria-hidden className="animate-spin" />
-            {loadingLabel}
+            {size !== 'icon' && loadingLabel}
           </>
         ) : (
           children

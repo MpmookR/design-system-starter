@@ -30,7 +30,7 @@ export function WarningCard({
   return (
     <Card
       className={cn(
-        'flex items-start gap-3 border-transparent bg-warning p-5',
+        'flex items-start gap-3 border-transparent bg-warning',
         className,
       )}
     >

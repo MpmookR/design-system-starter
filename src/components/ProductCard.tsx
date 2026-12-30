@@ -1,5 +1,5 @@
-import { PlusIcon } from 'lucide-react'
-import type { ComponentType } from 'react'
+import { MinusIcon, PlusIcon } from 'lucide-react'
+import { type ComponentType, useRef } from 'react'
 
 import { cn } from '@/lib/cn'
 
@@ -13,6 +13,8 @@ export interface ProductDetail {
 
 interface ProductCardProps {
   name: string
+  /** The product's own page. The name is the link, and the whole card opens it. */
+  href?: string
   imageSrc: string
   /** Leave it out if the name already says what the picture shows. */
   imageAlt?: string
@@ -28,15 +30,22 @@ interface ProductCardProps {
   price: string
   /** What the price covers, such as "£4.50 per sleeve (10 pods)". */
   priceNote?: string
-  onAdd: () => void
+  /** How many are in the basket. */
+  quantity: number
+  onQuantityChange: (quantity: number) => void
+  /** While the basket is saving. More presses are ignored. */
+  isLoading?: boolean
+  /** Says so in words, in place of the buttons. */
+  isSoldOut?: boolean
   /** Fits the name into the page's outline. */
   headingLevel?: 2 | 3 | 4
   className?: string
 }
 
-/** A product to compare and add. In a row, the prices line up at the bottom. */
+/** A product to compare, open and add. Put several in a CardGrid. */
 export function ProductCard({
   name,
+  href,
   imageSrc,
   imageAlt = '',
   imageFit = 'cover',
@@ -45,14 +54,30 @@ export function ProductCard({
   details = [],
   price,
   priceNote,
-  onAdd,
+  quantity,
+  onQuantityChange,
+  isLoading = false,
+  isSoldOut = false,
   headingLevel = 3,
   className,
 }: ProductCardProps) {
   const Heading = `h${headingLevel}` as const
+  const addButton = useRef<HTMLButtonElement>(null)
+
+  const removeOne = () => {
+    if (isLoading) return
+    // The minus button goes with the last one, so focus needs somewhere to be.
+    if (quantity === 1) addButton.current?.focus()
+    onQuantityChange(quantity - 1)
+  }
 
   return (
-    <Card className={cn('flex flex-col overflow-hidden p-0', className)}>
+    <Card
+      className={cn(
+        'group relative flex h-full flex-col overflow-hidden p-0',
+        className,
+      )}
+    >
       <img
         src={imageSrc}
         alt={imageAlt}
@@ -61,9 +86,20 @@ export function ProductCard({
           imageFit === 'cover' ? 'object-cover' : 'object-contain p-6',
         )}
       />
-      <div className="flex grow flex-col gap-8 p-5 wrap-anywhere">
+      <div className="flex grow flex-col gap-6 p-5 wrap-anywhere">
         <div className="grid gap-1.5">
-          <Heading className="text-xl font-semibold">{name}</Heading>
+          <Heading className="text-xl font-semibold">
+            {href ? (
+              <a
+                href={href}
+                className="underline-offset-4 group-hover:underline after:absolute after:inset-0"
+              >
+                {name}
+              </a>
+            ) : (
+              name
+            )}
+          </Heading>
           {description && (
             <p className="text-muted-foreground">{description}</p>
           )}
@@ -79,20 +115,53 @@ export function ProductCard({
             </ul>
           )}
         </div>
-        <div className="mt-auto flex flex-wrap items-end justify-between gap-4">
-          <div className="min-w-0 grow basis-32">
-            <p className="text-xl font-semibold">{price}</p>
-            {priceNote && (
-              <p className="text-sm text-muted-foreground">{priceNote}</p>
+        <div className="mt-auto grid grid-cols-1 gap-1">
+          <div className="flex min-h-12 flex-wrap items-center gap-3">
+            <p className="grow basis-20 text-xl font-semibold">{price}</p>
+            {isSoldOut ? (
+              <p className="font-medium">Sold out</p>
+            ) : (
+              // Above the link that covers the card.
+              <div className="relative z-10 flex items-center">
+                {quantity > 0 && (
+                  <>
+                    <Button
+                      variant="secondary"
+                      size="icon"
+                      aria-label={`Remove one ${name}`}
+                      onClick={removeOne}
+                    >
+                      <MinusIcon aria-hidden />
+                    </Button>
+                    <span
+                      aria-hidden
+                      className="min-w-9 px-1 text-center font-semibold tabular-nums"
+                    >
+                      {quantity}
+                    </span>
+                  </>
+                )}
+                <Button
+                  // Keeps focus while the minus button comes and goes.
+                  key="add"
+                  ref={addButton}
+                  size="icon"
+                  aria-label={`Add ${name}`}
+                  isLoading={isLoading}
+                  loadingLabel="Updating"
+                  onClick={() => onQuantityChange(quantity + 1)}
+                >
+                  <PlusIcon aria-hidden />
+                </Button>
+              </div>
             )}
           </div>
-          <Button
-            aria-label={`Add ${name}`}
-            className="size-12 shrink-0 p-0"
-            onClick={onAdd}
-          >
-            <PlusIcon aria-hidden className="size-6" />
-          </Button>
+          {priceNote && (
+            <p className="text-sm text-muted-foreground">{priceNote}</p>
+          )}
+          <p role="status" className="sr-only">
+            {quantity > 0 && `${quantity} ${name} in your basket`}
+          </p>
         </div>
       </div>
     </Card>

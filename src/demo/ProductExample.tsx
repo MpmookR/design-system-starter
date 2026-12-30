@@ -1,32 +1,68 @@
-import { MailIcon, UserRoundIcon } from 'lucide-react'
-import { useState } from 'react'
+import { UserRoundIcon } from 'lucide-react'
+import { type ComponentProps, useState } from 'react'
 
-import { ProductCard } from '@/components'
+import { CardGrid, ProductCard } from '@/components'
 
 import giftCard from './gift-card.webp'
-import { giftLimits } from './gift-order'
+
+const SAVING_MS = 1000
 
 export function ProductExample() {
-  const [count, setCount] = useState(0)
+  return (
+    <CardGrid>
+      <GiftCard
+        name="Small gift card"
+        description="Your personalised art on silk"
+        price="£10"
+      />
+      <GiftCard
+        name="Medium gift card"
+        description="Your personalised art on silk, or a head start on something bigger"
+        price="£25"
+        isSlow
+      />
+      <GiftCard
+        name="Large gift card"
+        description="Your personalised art on silk"
+        price="£50"
+        isSoldOut
+      />
+    </CardGrid>
+  )
+}
+
+interface GiftCardProps extends Pick<
+  ComponentProps<typeof ProductCard>,
+  'name' | 'description' | 'price' | 'isSoldOut'
+> {
+  /** Takes a moment to save, to show the loading state. */
+  isSlow?: boolean
+}
+
+function GiftCard({ isSlow = false, ...product }: GiftCardProps) {
+  const [quantity, setQuantity] = useState(0)
+  const [isLoading, setIsLoading] = useState(false)
+
+  const change = (next: number) => {
+    if (!isSlow) return setQuantity(next)
+    setIsLoading(true)
+    setTimeout(() => {
+      setQuantity(next)
+      setIsLoading(false)
+    }, SAVING_MS)
+  }
 
   return (
-    <div className="grid max-w-xs gap-3">
-      <ProductCard
-        name="Gift card"
-        imageSrc={giftCard}
-        description="Your personalised art on silk"
-        highlight={`From £${giftLimits.lowest} to £${giftLimits.highest}`}
-        details={[
-          { Icon: MailIcon, label: 'Sent by email' },
-          { Icon: UserRoundIcon, label: 'Made out to them by name' },
-        ]}
-        price="£25"
-        priceNote="For one gift card"
-        onAdd={() => setCount(count + 1)}
-      />
-      <p role="status" className="min-h-6">
-        {count > 0 && `Gift card added. ${count} in your basket.`}
-      </p>
-    </div>
+    <ProductCard
+      {...product}
+      href="#gift-order"
+      imageSrc={giftCard}
+      highlight="Sent by email"
+      details={[{ Icon: UserRoundIcon, label: 'Made out to them by name' }]}
+      priceNote="For one gift card"
+      quantity={quantity}
+      onQuantityChange={change}
+      isLoading={isLoading}
+    />
   )
 }

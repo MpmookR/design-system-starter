@@ -9,7 +9,7 @@ const colours = [
   ['surface', 'Cards, fields and secondary buttons'],
   ['foreground', 'Text'],
   ['muted-foreground', 'Hints and quieter text'],
-  ['primary', 'The main action and finished steps'],
+  ['primary', 'The main action, finished steps and highlights'],
   ['primary-hover', 'The main action under a pointer'],
   ['selected', 'A chosen or hovered item'],
   ['current', 'The step someone is on'],

@@ -15,16 +15,25 @@ export function CardPage() {
         <ProductExample />
         <Notes>
           <li>
-            From top to bottom: picture, name, what sets it apart, then the
-            price and add button.
+            Put several in a <code>CardGrid</code>. It’s a list, so screen
+            readers say how many there are, and the prices line up however long
+            the text is.
           </li>
           <li>
-            In a row, the prices and buttons line up at the bottom, however long
-            the text above is.
+            The name links to the product, and pressing anywhere else on the
+            card opens it too. Here they all open the gift card order.
           </li>
           <li>
-            The button only shows a plus, so screen readers hear the product
-            too: “Add Gift card”. Say on the page that it was added.
+            Once one is added, the plus becomes a quantity picker, so people can
+            see it worked and change their mind. The new number is read out.
+          </li>
+          <li>
+            While the basket is saving, more presses are ignored. The medium
+            card shows this.
+          </li>
+          <li>
+            When it’s sold out, it says so in words and the buttons go. The name
+            still opens the product.
           </li>
           <li>
             A photo fills the space and loses its edges, so keep the product in
@@ -60,6 +69,10 @@ export function CardPage() {
             They fill the space they’re given and grow with their content.
           </li>
           <li>
+            They have 20px of space inside, or 16px around fields and steps,
+            which bring space of their own.
+          </li>
+          <li>
             Their corners are always smooth, whatever fields and buttons use.
             See{' '}
             <a href="#corners" className="underline">
@@ -74,16 +87,22 @@ export function CardPage() {
   <p>A £25 gift card for Sam.</p>
 </Card>
 
-<ProductCard
-  name="Gift card"
-  imageSrc={giftCard}
-  description="Your personalised art on silk"
-  highlight="From £10 to £500"
-  details={[{ Icon: MailIcon, label: 'Sent by email' }]}
-  price="£25"
-  priceNote="For one gift card"
-  onAdd={addToBasket}
-/>
+<CardGrid>
+  <ProductCard
+    name="Gift card"
+    href="/gift-card"
+    imageSrc={giftCard}
+    description="Your personalised art on silk"
+    highlight="Sent by email"
+    details={[{ Icon: UserRoundIcon, label: 'Made out to them by name' }]}
+    price="£25"
+    priceNote="For one gift card"
+    quantity={quantity}
+    onQuantityChange={setQuantity}
+    isLoading={isSaving}
+    isSoldOut={isSoldOut}
+  />
+</CardGrid>
 
 <WarningCard title="Allergy">
   <p>Rubber accelerators</p>

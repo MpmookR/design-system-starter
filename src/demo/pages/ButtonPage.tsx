@@ -1,4 +1,4 @@
-import { ArrowRightIcon } from 'lucide-react'
+import { ArrowRightIcon, PlusIcon } from 'lucide-react'
 import { useState } from 'react'
 
 import { Button } from '@/components'
@@ -46,7 +46,14 @@ export function ButtonPage() {
         <div className="flex flex-wrap items-center gap-3">
           <Button>Medium, 44px</Button>
           <Button size="lg">Large, 48px</Button>
+          <Button size="icon" aria-label="Add">
+            <PlusIcon aria-hidden />
+          </Button>
         </div>
+        <p className="max-w-prose">
+          The icon size is 48px too. Give it an <code>aria-label</code> that
+          says what it does and to what, such as “Add Small gift card”.
+        </p>
       </Section>
       <Section title="Code">
         <Code>{`<Button>Save</Button>
