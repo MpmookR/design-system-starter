@@ -32,8 +32,9 @@ export function CardPage() {
             card shows this.
           </li>
           <li>
-            When it’s sold out, it says so in words and the buttons go. The name
-            still opens the product.
+            When it’s sold out, the picture fades under a “Sold out” label and
+            the buttons go. The name stays strong, because it still opens the
+            product.
           </li>
           <li>
             A photo fills the space and loses its edges, so keep the product in

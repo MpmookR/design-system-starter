@@ -35,7 +35,7 @@ interface ProductCardProps {
   onQuantityChange: (quantity: number) => void
   /** While the basket is saving. More presses are ignored. */
   isLoading?: boolean
-  /** Says so in words, in place of the buttons. */
+  /** Fades the picture, says so in words and takes the buttons away. */
   isSoldOut?: boolean
   /** Fits the name into the page's outline. */
   headingLevel?: 2 | 3 | 4
@@ -78,14 +78,17 @@ export function ProductCard({
         className,
       )}
     >
-      <img
-        src={imageSrc}
-        alt={imageAlt}
-        className={cn(
-          'aspect-square w-full border-b bg-selected',
-          imageFit === 'cover' ? 'object-cover' : 'object-contain p-6',
-        )}
-      />
+      <div className={cn('border-b', !isSoldOut && 'bg-selected')}>
+        <img
+          src={imageSrc}
+          alt={imageAlt}
+          className={cn(
+            'aspect-square w-full',
+            imageFit === 'cover' ? 'object-cover' : 'object-contain p-6',
+            isSoldOut && 'opacity-45 grayscale',
+          )}
+        />
+      </div>
       <div className="flex grow flex-col gap-6 p-5 wrap-anywhere">
         <div className="grid gap-1.5">
           <Heading className="text-xl font-semibold">
@@ -100,10 +103,25 @@ export function ProductCard({
               name
             )}
           </Heading>
+          {isSoldOut && (
+            // Sits on the picture, but is read out after the name.
+            <p className="pointer-events-none absolute top-4 left-4 rounded-full border bg-surface px-3.5 py-1 font-medium">
+              Sold out
+            </p>
+          )}
           {description && (
             <p className="text-muted-foreground">{description}</p>
           )}
-          {highlight && <p className="font-medium text-primary">{highlight}</p>}
+          {highlight && (
+            <p
+              className={cn(
+                'font-medium',
+                isSoldOut ? 'text-muted-foreground' : 'text-primary',
+              )}
+            >
+              {highlight}
+            </p>
+          )}
           {details.length > 0 && (
             <ul className="mt-1 grid gap-1.5 text-sm text-muted-foreground">
               {details.map(({ Icon, label }) => (
@@ -117,10 +135,15 @@ export function ProductCard({
         </div>
         <div className="mt-auto grid grid-cols-1 gap-1">
           <div className="flex min-h-12 flex-wrap items-center gap-3">
-            <p className="grow basis-20 text-xl font-semibold">{price}</p>
-            {isSoldOut ? (
-              <p className="font-medium">Sold out</p>
-            ) : (
+            <p
+              className={cn(
+                'grow basis-20 text-xl font-semibold',
+                isSoldOut && 'text-muted-foreground',
+              )}
+            >
+              {price}
+            </p>
+            {!isSoldOut && (
               // Above the link that covers the card.
               <div className="relative z-10 flex items-center">
                 {quantity > 0 && (
