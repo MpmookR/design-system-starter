@@ -170,8 +170,11 @@ export const groups: Group[] = [
         id: 'card',
         name: 'Card',
         summary:
-          'Groups things that belong together, or warns about something important.',
+          'Groups things that belong together, shows a product, or warns about something important.',
         keywords: [
+          'Product card',
+          'Price',
+          'Add to basket',
           'Warning card',
           'Allergy',
           'Alert',
