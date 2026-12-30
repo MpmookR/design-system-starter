@@ -6,7 +6,7 @@ import { cn } from '@/lib/cn'
 
 /** Exported so a link can look like a button and still be a link. */
 export const buttonVariants = cva(
-  "inline-flex cursor-pointer items-center justify-center gap-2 rounded-control border border-transparent py-2 text-center font-medium transition-[background-color,box-shadow,translate] select-none disabled:cursor-not-allowed [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-5",
+  "inline-flex cursor-pointer items-center justify-center gap-2 rounded-control border border-transparent py-2 text-center font-medium transition-[background-color,box-shadow,translate] select-none disabled:cursor-not-allowed disabled:active:translate-y-0 [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-5",
   {
     variants: {
       variant: {

@@ -35,7 +35,7 @@ interface ProductCardProps {
   onQuantityChange: (quantity: number) => void
   /** While the basket is saving. More presses are ignored. */
   isLoading?: boolean
-  /** Fades the picture, says so in words and takes the buttons away. */
+  /** Fades the picture, says so in words and turns the add button off. */
   isSoldOut?: boolean
   /** Fits the name into the page's outline. */
   headingLevel?: 2 | 3 | 4
@@ -143,41 +143,40 @@ export function ProductCard({
             >
               {price}
             </p>
-            {!isSoldOut && (
-              // Above the link that covers the card.
-              <div className="relative z-10 flex items-center">
-                {quantity > 0 && (
-                  <>
-                    <Button
-                      variant="secondary"
-                      size="icon"
-                      aria-label={`Remove one ${name}`}
-                      onClick={removeOne}
-                    >
-                      <MinusIcon aria-hidden />
-                    </Button>
-                    <span
-                      aria-hidden
-                      className="min-w-9 px-1 text-center font-semibold tabular-nums"
-                    >
-                      {quantity}
-                    </span>
-                  </>
-                )}
-                <Button
-                  // Keeps focus while the minus button comes and goes.
-                  key="add"
-                  ref={addButton}
-                  size="icon"
-                  aria-label={`Add ${name}`}
-                  isLoading={isLoading}
-                  loadingLabel="Updating"
-                  onClick={() => onQuantityChange(quantity + 1)}
-                >
-                  <PlusIcon aria-hidden />
-                </Button>
-              </div>
-            )}
+            {/* Above the link that covers the card. */}
+            <div className="relative z-10 flex items-center">
+              {quantity > 0 && !isSoldOut && (
+                <>
+                  <Button
+                    variant="secondary"
+                    size="icon"
+                    aria-label={`Remove one ${name}`}
+                    onClick={removeOne}
+                  >
+                    <MinusIcon aria-hidden />
+                  </Button>
+                  <span
+                    aria-hidden
+                    className="min-w-9 px-1 text-center font-semibold tabular-nums"
+                  >
+                    {quantity}
+                  </span>
+                </>
+              )}
+              <Button
+                // Keeps focus while the minus button comes and goes.
+                key="add"
+                ref={addButton}
+                size="icon"
+                aria-label={`Add ${name}`}
+                isLoading={isLoading}
+                loadingLabel="Updating"
+                disabled={isSoldOut}
+                onClick={() => onQuantityChange(quantity + 1)}
+              >
+                <PlusIcon aria-hidden />
+              </Button>
+            </div>
           </div>
           {priceNote && (
             <p className="text-sm text-muted-foreground">{priceNote}</p>

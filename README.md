@@ -124,7 +124,7 @@ Components measure the space they're in, not the screen, so they also work in a 
 - Put several in a `CardGrid`. It's a list with equal heights, so the prices line up and screen readers say how many there are.
 - The name links to the product, and the whole card opens it.
 - Once one is added, the plus becomes a quantity picker. The new number is read out.
-- `isLoading` ignores more presses. `isSoldOut` fades the picture, adds a "Sold out" label and removes the buttons.
+- `isLoading` ignores more presses. `isSoldOut` fades the picture, adds a "Sold out" label and turns the add button off.
 
 ### Warning card
 

@@ -60,10 +60,10 @@ test('ignores presses while loading', async () => {
   expect(onQuantityChange).not.toHaveBeenCalled()
 })
 
-test('says when it is sold out, with nothing to press', () => {
+test('says when it is sold out, and can’t be added', () => {
   render(<Product isSoldOut />)
   expect(screen.getByText('Sold out')).toBeVisible()
-  expect(screen.queryByRole('button')).toBeNull()
+  expect(add()).toBeDisabled()
 })
 
 test('a grid is a list with one item for each card', async () => {
